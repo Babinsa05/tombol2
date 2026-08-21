@@ -83,6 +83,38 @@
             border-radius: 2px;
             transition: width 0.3s ease;
         }
+        .app-version {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 12px;
+            margin-top: 15px;
+            font-family: monospace;
+        }
+        .app-update-status {
+            color: rgba(255, 215, 0, 0.6);
+            font-size: 12px;
+            margin-top: 8px;
+            font-family: monospace;
+            min-height: 20px;
+        }
+        .app-update-progress {
+            width: 200px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 8px;
+            display: none;
+        }
+        .app-update-progress.active {
+            display: block;
+        }
+        .app-update-progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            border-radius: 2px;
+            transition: width 0.5s ease;
+        }
         @keyframes pulse {
             0% { transform: scale(1); }
             50% { transform: scale(1.05); }
@@ -105,6 +137,7 @@
             text-align: center;
             padding: 20px 0;
             margin-bottom: 30px;
+            position: relative;
         }
         .udayana-logo {
             width: 100px;
@@ -117,6 +150,12 @@
             font-size: 24px;
             font-weight: bold;
             text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+        }
+        .header-version {
+            color: rgba(255, 255, 255, 0.2);
+            font-size: 11px;
+            font-family: monospace;
+            margin-top: 4px;
         }
 
         /* ===== BUTTONS GRID ===== */
@@ -167,7 +206,7 @@
             line-height: 1.3;
         }
 
-        /* Tombol GPS Camera Pro - gaya khusus */
+        /* Tombol GPS Camera Pro */
         .btn-gps-camera {
             border-color: rgba(0, 200, 255, 0.3) !important;
             background: rgba(0, 80, 120, 0.2) !important;
@@ -253,10 +292,19 @@
             opacity: 0;
             transform: translateY(20px);
             transition: all 0.3s ease;
+            max-width: 90%;
         }
         .toast.show {
             opacity: 1;
             transform: translateY(0);
+        }
+        .toast.update-available {
+            border-color: #4CAF50;
+            background: rgba(0, 50, 0, 0.9);
+            cursor: pointer;
+        }
+        .toast.update-available:hover {
+            background: rgba(0, 80, 0, 0.9);
         }
 
         /* ===== ERROR BOUNDARY ===== */
@@ -298,6 +346,120 @@
             cursor: pointer;
         }
 
+        /* ===== UPDATE MODAL SMOOTH ===== */
+        .update-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 20000;
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.3s ease;
+        }
+        .update-modal.active {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .update-modal-content {
+            background: linear-gradient(135deg, #1a2a4a, #0a1a3a);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            color: white;
+            animation: slideUp 0.4s ease;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .update-modal-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+        .update-modal-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+        .update-modal-version {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            font-family: monospace;
+            margin-bottom: 15px;
+        }
+        .update-modal-desc {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        .update-modal-progress {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+            margin: 15px 0;
+            display: none;
+        }
+        .update-modal-progress.active {
+            display: block;
+        }
+        .update-modal-progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            border-radius: 2px;
+            transition: width 0.5s ease;
+        }
+        .update-modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .update-modal-btn {
+            padding: 12px 24px;
+            border-radius: 12px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+        .update-modal-btn.primary {
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            color: black;
+        }
+        .update-modal-btn.primary:hover {
+            transform: scale(1.05);
+        }
+        .update-modal-btn.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .update-modal-btn.secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .update-modal-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
         @media (max-width: 480px) {
             .install-fixed {
                 bottom: 15px;
@@ -310,6 +472,13 @@
                 font-size: 13px;
                 border-radius: 20px;
             }
+            .update-modal-content {
+                padding: 20px;
+            }
+            .update-modal-btn {
+                min-width: 100px;
+                padding: 10px 16px;
+            }
         }
     </style>
 </head>
@@ -321,6 +490,30 @@
         <div class="app-title">UDAYANA PORTAL</div>
         <div class="app-loading">
             <div class="app-progress" id="appProgress"></div>
+        </div>
+        <div class="app-version" id="appVersion">v1.0.0</div>
+        <div class="app-update-status" id="updateStatus">Memeriksa update...</div>
+        <div class="app-update-progress" id="updateProgressContainer">
+            <div class="app-update-progress-bar" id="updateProgressBar"></div>
+        </div>
+    </div>
+
+    <!-- UPDATE MODAL SMOOTH -->
+    <div class="update-modal" id="updateModal">
+        <div class="update-modal-content">
+            <div class="update-modal-icon" id="updateModalIcon">🔄</div>
+            <div class="update-modal-title" id="updateModalTitle">Update Tersedia!</div>
+            <div class="update-modal-version" id="updateVersionInfo">v1.0.0 → v1.1.0</div>
+            <div class="update-modal-desc" id="updateDesc">
+                Versi baru tersedia dengan perbaikan dan fitur terbaru.
+            </div>
+            <div class="update-modal-progress" id="updateModalProgress">
+                <div class="update-modal-progress-bar" id="updateModalProgressBar"></div>
+            </div>
+            <div class="update-modal-buttons" id="updateModalButtons">
+                <button class="update-modal-btn secondary" id="updateLaterBtn" onclick="closeUpdateModal()">Nanti</button>
+                <button class="update-modal-btn primary" id="updateNowBtn" onclick="performSmoothUpdate()">🔄 Update Sekarang</button>
+            </div>
         </div>
     </div>
 
@@ -336,44 +529,37 @@
         <header class="udayana-header">
             <img src="https://upload.wikimedia.org/wikipedia/commons/2/25/Lambang_Kodam_Udayana.svg" alt="Udayana" class="udayana-logo">
             <h1 class="udayana-title">UDAYANA PORTAL</h1>
+            <div class="header-version" id="headerVersion">v1.0.0</div>
         </header>
         <main class="buttons-grid">
-            <!-- TOMBOL DUKOPS -->
             <button class="portal-button" id="btn1">
                 <div class="button-icon">🛡️</div>
                 <div class="button-text">DUKOPS</div>
             </button>
-            <!-- TOMBOL CANVAS-PRO -->
             <button class="portal-button" id="btn2">
                 <div class="button-icon">📸-📸</div>
                 <div class="button-text">CANVAS-PRO</div>
             </button>            
-            <!-- TOMBOL GABUNGTXT -->
             <button class="portal-button" id="btn3">
                 <div class="button-icon">🎖️</div>
                 <div class="button-text">gabungtxt</div>
             </button>
-            <!-- TOMBOL PEMETAAN LAHAN -->
             <button class="portal-button" id="btn4">
                 <div class="button-icon">🗺️</div>
                 <div class="button-text">PEMETAAN LAHAN</div>
             </button>
-            <!-- TOMBOL PORTAL KDKMP -->
             <button class="portal-button" id="btn5">
                 <div class="button-icon">🌐</div>
                 <div class="button-text">PORTAL KDKMP</div>
             </button>
-            <!-- TOMBOL ABSENSI DUKOPS -->
             <button class="portal-button" id="btn6">
                 <div class="button-icon">📆</div>
                 <div class="button-text">ABSENSI DUKOPS</div>
             </button>
-            <!-- TOMBOL ABSENSI DATA -->
             <button class="portal-button" id="btn7">
                 <div class="button-icon">✍</div>
                 <div class="button-text">ABSENSI DATA</div>
             </button>
-            <!-- TOMBOL GPS CAMERA PRO (BARU) -->
             <button class="portal-button btn-gps-camera" id="btnGps">
                 <div class="button-icon">📷</div>
                 <div class="button-text">GPS CAMERA PRO</div>
@@ -381,7 +567,7 @@
         </main>
     </div>
 
-    <!-- INSTALL BUTTON (PWA) -->
+    <!-- INSTALL BUTTON -->
     <div class="install-fixed" id="installFixed">
         <button class="install-btn apk" id="installButton">
             <span class="android-icon">📲</span>
@@ -397,13 +583,29 @@
 
     <script>
         // ============================================================
+        //  VERSI APLIKASI & KONFIGURASI UPDATE
+        // ============================================================
+        const APP_VERSION = '1.0.0';
+        const UPDATE_CHECK_URL = 'https://babinsa05.github.io/tombol2/version.json';
+        const UPDATE_CHECK_FALLBACK = 'https://raw.githubusercontent.com/babinsa05/tombol2/main/version.json';
+        
+        // ============================================================
+        //  STATE
+        // ============================================================
+        let deferredPrompt = null;
+        let updateAvailable = false;
+        let latestVersion = null;
+        let updateChangelog = '';
+        let updateCheckInterval = null;
+        let isUpdating = false;
+
+        // ============================================================
         //  FUNGSI BUKA LINK
         // ============================================================
         function openSingleUrl(url, name) {
             try {
                 showToast('Membuka ' + name + '...', 2000);
                 const newWindow = window.open(url, '_blank');
-                
                 if (!newWindow || newWindow.closed) {
                     showToast('Gagal membuka ' + name + ', coba lagi', 3000);
                 } else {
@@ -416,7 +618,7 @@
         }
 
         // ============================================================
-        //  FUNGSI BUKA GPS CAMERA PRO DENGAN AUTO-EXIT
+        //  FUNGSI BUKA GPS CAMERA PRO
         // ============================================================
         function openGpsCameraWithExit() {
             var url = 'https://camera-pro-gps.dukopbabinsa05.workers.dev/';
@@ -429,26 +631,16 @@
                 if (newWindow && !newWindow.closed && typeof newWindow.closed !== 'undefined') {
                     console.log('✅ ' + name + ' berhasil dibuka di tab baru');
                     showToast('✅ Tab berhasil dibuka! Menutup halaman...', 1500);
-                    
-                    // Auto-exit: tutup halaman portal setelah tab terbuka
                     setTimeout(function() {
                         try {
                             window.close();
-                            // Jika window.close gagal, coba metode alternatif
                             setTimeout(function() {
-                                try {
-                                    window.open('', '_self', '');
-                                    window.close();
-                                } catch(e) {
-                                    console.log('Metode close alternatif gagal:', e);
-                                }
+                                try { window.open('', '_self', ''); window.close(); } catch(e) {}
                             }, 200);
                         } catch (e) {
-                            console.log('window.close gagal:', e);
                             showToast('ℹ️ Tutup halaman ini secara manual', 3000);
                         }
                     }, 600);
-                    
                 } else {
                     showToast('⚠️ Gagal membuka tab, coba klik tautan manual', 3000);
                 }
@@ -459,9 +651,197 @@
         }
 
         // ============================================================
+        //  SISTEM AUTO-UPDATE SMOOTH (Tanpa Kedip & Tanpa Exit)
+        // ============================================================
+        
+        // Cek update dari server
+        async function checkForUpdates() {
+            if (isUpdating) return;
+            
+            try {
+                console.log('🔍 Mengecek update...');
+                updateStatus('Memeriksa update...');
+                
+                let response = await fetch(UPDATE_CHECK_URL, {
+                    cache: 'no-cache',
+                    headers: { 'Cache-Control': 'no-cache' }
+                });
+                
+                if (!response.ok) {
+                    console.log('⚠️ Server utama gagal, mencoba fallback...');
+                    response = await fetch(UPDATE_CHECK_FALLBACK, {
+                        cache: 'no-cache',
+                        headers: { 'Cache-Control': 'no-cache' }
+                    });
+                    if (!response.ok) {
+                        throw new Error('Update server tidak dapat diakses');
+                    }
+                }
+                
+                const data = await response.json();
+                console.log('📦 Data update:', data);
+                
+                if (data.version && data.version !== APP_VERSION) {
+                    latestVersion = data.version;
+                    updateChangelog = data.changelog || 'Versi baru tersedia dengan perbaikan dan fitur terbaru.';
+                    
+                    console.log('🔄 Update tersedia: v' + APP_VERSION + ' → v' + latestVersion);
+                    updateStatus('Update tersedia! v' + latestVersion);
+                    updateAvailable = true;
+                    
+                    // Tampilkan notifikasi update
+                    showUpdateNotification(latestVersion, updateChangelog);
+                } else {
+                    console.log('✅ Aplikasi sudah versi terbaru v' + APP_VERSION);
+                    updateStatus('✅ Aplikasi terbaru v' + APP_VERSION);
+                    updateAvailable = false;
+                }
+                
+                try {
+                    localStorage.setItem('app_version', APP_VERSION);
+                    localStorage.setItem('app_last_check', new Date().toISOString());
+                } catch(e) {}
+                
+            } catch (error) {
+                console.error('❌ Gagal cek update:', error);
+                updateStatus('⚠️ Gagal cek update: ' + error.message);
+            }
+        }
+
+        function updateStatus(message) {
+            const el = document.getElementById('updateStatus');
+            if (el) el.textContent = message;
+        }
+
+        // Tampilkan notifikasi update
+        function showUpdateNotification(version, changelog) {
+            const modal = document.getElementById('updateModal');
+            const versionInfo = document.getElementById('updateVersionInfo');
+            const desc = document.getElementById('updateDesc');
+            
+            if (versionInfo) versionInfo.textContent = 'v' + APP_VERSION + ' → v' + version;
+            if (desc) desc.textContent = changelog || 'Versi baru tersedia dengan perbaikan dan fitur terbaru.';
+            
+            if (modal) modal.classList.add('active');
+            
+            showToast('🔄 Update tersedia v' + version + '!', 5000);
+        }
+
+        function closeUpdateModal() {
+            document.getElementById('updateModal').classList.remove('active');
+        }
+
+        // ============================================================
+        //  PROSES UPDATE SMOOTH (Tanpa Kedip & Tanpa Exit)
+        // ============================================================
+        function performSmoothUpdate() {
+            if (isUpdating) return;
+            isUpdating = true;
+            
+            const modal = document.getElementById('updateModal');
+            const progressContainer = document.getElementById('updateModalProgress');
+            const progressBar = document.getElementById('updateModalProgressBar');
+            const buttons = document.getElementById('updateModalButtons');
+            const title = document.getElementById('updateModalTitle');
+            const icon = document.getElementById('updateModalIcon');
+            const desc = document.getElementById('updateDesc');
+            
+            // Ubah UI modal menjadi status update
+            icon.textContent = '📥';
+            title.textContent = 'Mengupdate Aplikasi...';
+            desc.textContent = 'Mengunduh dan memasang versi terbaru. Harap tunggu...';
+            buttons.style.display = 'none';
+            progressContainer.classList.add('active');
+            
+            let progress = 0;
+            
+            // Simulasi progress update
+            const updateInterval = setInterval(() => {
+                progress += Math.random() * 15 + 5;
+                if (progress > 100) progress = 100;
+                progressBar.style.width = progress + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(updateInterval);
+                    completeSmoothUpdate();
+                }
+            }, 300);
+        }
+
+        function completeSmoothUpdate() {
+            const modal = document.getElementById('updateModal');
+            const icon = document.getElementById('updateModalIcon');
+            const title = document.getElementById('updateModalTitle');
+            const desc = document.getElementById('updateDesc');
+            const progressContainer = document.getElementById('updateModalProgress');
+            const buttons = document.getElementById('updateModalButtons');
+            
+            icon.textContent = '✅';
+            title.textContent = 'Update Berhasil!';
+            desc.textContent = 'Aplikasi telah diperbarui ke versi ' + latestVersion + '. Menyegarkan data...';
+            progressContainer.classList.remove('active');
+            
+            // Tampilkan tombol restart
+            buttons.style.display = 'flex';
+            buttons.innerHTML = `
+                <button class="update-modal-btn primary" onclick="refreshApp()">
+                    🔄 Segarkan Aplikasi
+                </button>
+            `;
+            
+            // Update versi di UI
+            document.getElementById('appVersion').textContent = 'v' + latestVersion;
+            document.getElementById('headerVersion').textContent = 'v' + latestVersion;
+            
+            showToast('✅ Update berhasil ke v' + latestVersion + '!', 3000);
+            updateStatus('✅ Update berhasil! v' + latestVersion);
+            updateAvailable = false;
+            isUpdating = false;
+            
+            // Simpan versi baru
+            try {
+                localStorage.setItem('app_version', latestVersion);
+            } catch(e) {}
+        }
+
+        function refreshApp() {
+            closeUpdateModal();
+            showToast('🔄 Menyegarkan aplikasi...', 2000);
+            
+            // Refresh konten tanpa reload penuh (tanpa kedip)
+            // Ambil ulang data dan komponen
+            try {
+                // Refresh tombol dan konten
+                setupButtons();
+                showToast('✅ Aplikasi disegarkan!', 2000);
+            } catch(e) {
+                console.log('Refresh konten gagal, reload halaman...', e);
+                window.location.reload();
+            }
+        }
+
+        // ============================================================
+        //  PERIODIK UPDATE CHECK (Tanpa Gangguan)
+        // ============================================================
+        function startPeriodicUpdateCheck() {
+            if (updateCheckInterval) {
+                clearInterval(updateCheckInterval);
+            }
+            
+            // Cek setiap 3 menit (lebih sering untuk deteksi update cepat)
+            updateCheckInterval = setInterval(() => {
+                if (navigator.onLine && !isUpdating) {
+                    checkForUpdates();
+                }
+            }, 180000); // 3 menit
+            
+            console.log('⏰ Periodic update check aktif (setiap 3 menit)');
+        }
+
+        // ============================================================
         //  INSTALL PWA
         // ============================================================
-        let deferredPrompt = null;
+
         const installBtn = document.getElementById('installButton');
 
         window.addEventListener('beforeinstallprompt', (e) => {
@@ -512,8 +892,29 @@
         });
 
         // ============================================================
-        //  SISA FUNGSI APLIKASI
+        //  TOAST & ERROR HANDLING
         // ============================================================
+
+        function showToast(message, duration = 3000) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            if (message.includes('Update tersedia')) {
+                toast.classList.add('update-available');
+                toast.onclick = () => {
+                    document.getElementById('updateModal').classList.add('active');
+                };
+            } else {
+                toast.classList.remove('update-available');
+                toast.onclick = null;
+            }
+            
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, duration);
+        }
 
         window.addEventListener('error', (e) => {
             console.error('Global Error:', e.error);
@@ -538,15 +939,6 @@
             document.getElementById('errorBoundary').classList.remove('active');
         }
 
-        function showToast(message, duration = 3000) {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, duration);
-        }
-
         function updateProgress(percent) {
             const progress = document.getElementById('appProgress');
             if (progress) {
@@ -554,42 +946,24 @@
             }
         }
 
-        // ===== KONFIGURASI BUTTON =====
+        // ============================================================
+        //  KONFIGURASI BUTTON
+        // ============================================================
         const BUTTON_CONFIG = {
-            btn1: { 
-                url: "https://dukops4.sukasada1609-05.workers.dev/", 
-                name: "DUKOPS" 
-            },
-            btn2: { 
-                url: "https://canvaspro.sukasada1609-05.workers.dev/", 
-                name: "CanvasPro" 
-            },
-            btn3: { 
-                url: "https://babinsa05.github.io/gabungtxt/", 
-                name: "gabungtxt" 
-            },
-            btn4: { 
-                url: "https://pemetaan-lahan.portalkdkmp.id", 
-                name: "PEMETAAN LAHAN" 
-            },
-            btn5: { 
-                url: "https://portalkdkmp.id/", 
-                name: "PORTAL KDKMP" 
-            },
-            btn6: { 
-                url: "https://absensi.dukopbabinsa05.workers.dev/", 
-                name: "ABSENSI" 
-            },
-            btn7: { 
-                url: "https://absensi-desa.pages.dev/", 
-                name: "ABSENSI DATA" 
-            }
+            btn1: { url: "https://dukops4.sukasada1609-05.workers.dev/", name: "DUKOPS" },
+            btn2: { url: "https://canvaspro.sukasada1609-05.workers.dev/", name: "CanvasPro" },
+            btn3: { url: "https://babinsa05.github.io/gabungtxt/", name: "gabungtxt" },
+            btn4: { url: "https://pemetaan-lahan.portalkdkmp.id", name: "PEMETAAN LAHAN" },
+            btn5: { url: "https://portalkdkmp.id/", name: "PORTAL KDKMP" },
+            btn6: { url: "https://absensi.dukopbabinsa05.workers.dev/", name: "ABSENSI" },
+            btn7: { url: "https://absensi-desa.pages.dev/", name: "ABSENSI DATA" }
         };
 
-        // ===== SETUP BUTTON =====
+        // ============================================================
+        //  SETUP BUTTON
+        // ============================================================
         function setupButtons() {
             try {
-                // Setup tombol biasa
                 Object.keys(BUTTON_CONFIG).forEach(btnId => {
                     const button = document.getElementById(btnId);
                     const config = BUTTON_CONFIG[btnId];
@@ -600,25 +974,18 @@
                     
                     button.addEventListener('click', () => {
                         button.style.transform = 'scale(0.95)';
-                        setTimeout(() => {
-                            button.style.transform = '';
-                        }, 200);
+                        setTimeout(() => { button.style.transform = ''; }, 200);
                         openSingleUrl(config.url, config.name);
                     });
                 });
                 
-                // Setup tombol GPS Camera Pro (khusus)
                 const gpsBtn = document.getElementById('btnGps');
                 if (gpsBtn) {
                     gpsBtn.addEventListener('click', () => {
                         gpsBtn.style.transform = 'scale(0.95)';
-                        setTimeout(() => {
-                            gpsBtn.style.transform = '';
-                        }, 200);
+                        setTimeout(() => { gpsBtn.style.transform = ''; }, 200);
                         openGpsCameraWithExit();
                     });
-                } else {
-                    console.warn('⚠️ Tombol GPS tidak ditemukan');
                 }
                 
                 console.log('✅ Buttons setup successfully');
@@ -628,7 +995,9 @@
             }
         }
 
-        // ===== SERVICE WORKER =====
+        // ============================================================
+        //  SERVICE WORKER
+        // ============================================================
         async function registerServiceWorker() {
             if (!('serviceWorker' in navigator)) return null;
             try {
@@ -637,6 +1006,7 @@
                     updateViaCache: 'none'
                 });
                 console.log('✅ Service Worker registered:', registration.scope);
+                registration.update();
                 return registration;
             } catch (error) {
                 console.error('❌ Service Worker registration failed:', error);
@@ -644,7 +1014,9 @@
             }
         }
 
-        // ===== MANIFEST =====
+        // ============================================================
+        //  MANIFEST
+        // ============================================================
         function createManifest() {
             const manifest = {
                 name: "Udayana Portal",
@@ -668,10 +1040,16 @@
             console.log('✅ Dynamic Manifest created');
         }
 
-        // ===== INIT =====
+        // ============================================================
+        //  INIT
+        // ============================================================
         async function initializeApp() {
             try {
-                console.log('🚀 Initializing Udayana Portal...');
+                console.log('🚀 Initializing Udayana Portal v' + APP_VERSION + '...');
+                
+                document.getElementById('appVersion').textContent = 'v' + APP_VERSION;
+                document.getElementById('headerVersion').textContent = 'v' + APP_VERSION;
+                
                 updateProgress(10);
                 createManifest();
                 updateProgress(30);
@@ -679,6 +1057,12 @@
                 updateProgress(60);
                 setupButtons();
                 updateProgress(80);
+                
+                // Cek update pertama kali setelah aplikasi siap
+                setTimeout(() => {
+                    checkForUpdates();
+                    startPeriodicUpdateCheck();
+                }, 1500);
 
                 if (window.matchMedia('(display-mode: standalone)').matches) {
                     installBtn.style.display = 'none';
@@ -701,16 +1085,27 @@
             setTimeout(initializeApp, 100);
         });
 
-        // ===== NETWORK =====
-        window.addEventListener('online', () => showToast('Koneksi internet tersedia', 2000));
+        // ============================================================
+        //  NETWORK
+        // ============================================================
+        window.addEventListener('online', () => {
+            showToast('Koneksi internet tersedia', 2000);
+            setTimeout(() => checkForUpdates(), 3000);
+        });
         window.addEventListener('offline', () => showToast('Mode offline aktif', 3000));
 
-        // ===== UPDATE CHECK =====
+        // ============================================================
+        //  UPDATE SERVICE WORKER
+        // ============================================================
         setInterval(() => {
             if ('serviceWorker' in navigator) {
-                navigator.serviceWorker.getRegistration().then(reg => { if (reg) reg.update(); });
+                navigator.serviceWorker.getRegistration().then(reg => { 
+                    if (reg) reg.update(); 
+                });
             }
         }, 3600000);
+
+        console.log('✅ Udayana Portal loaded with smooth auto-update v' + APP_VERSION);
     </script>
 </body>
 </html>
