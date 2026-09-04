@@ -13,7 +13,7 @@ fi
 # Tambahkan remote jika belum
 if ! git remote | grep -q "origin"; then
     echo "🔗 Adding GitHub remote..."
-    git remote add origin https://github.com/babinsa05/tombol2.git
+    git remote add origin https://github.com/Babinsa05/tombol2.git
 fi
 
 # Pull perubahan terbaru
@@ -24,6 +24,8 @@ git pull origin main --rebase
 echo "📁 Adding files..."
 git add index.html
 git add sw.js
+git add site.webmanifest
+git add favicon.ico favicon-16x16.png favicon-32x32.png apple-touch-icon.png android-chrome-192x192.png android-chrome-512x512.png
 git add push-to-github.sh
 
 # Buat commit
