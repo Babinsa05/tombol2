@@ -1,5 +1,7 @@
 # Udayana Portal PWA
 
+**Versi PWA:** 4
+
 Progressive Web App untuk akses cepat portal Udayana dengan dukungan APK.
 
 ## Fitur

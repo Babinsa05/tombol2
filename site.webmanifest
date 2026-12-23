@@ -1,6 +1,8 @@
 {
   "name": "DUKOPS BABINSA",
   "short_name": "DUKOPS",
+  "id": "./",
+  "version": "4",
   "description": "Sistem Pelaporan Digitalisasi Babinsa",
   "start_url": "./",
   "display": "standalone",

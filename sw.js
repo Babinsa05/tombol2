@@ -1,5 +1,5 @@
 // Service Worker for Udayana Portal
-const CACHE_NAME = 'udayana-portal-v3';
+const CACHE_NAME = 'udayana-portal-v4';
 const APK_URL = 'https://example.com/udayana-portal.apk'; // Ganti dengan URL APK Anda
 
 // Assets to cache
